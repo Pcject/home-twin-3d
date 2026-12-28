@@ -2,6 +2,12 @@
 
 从一张户型图开始，让 Agent 带你把自己的房间、家具和设备做成一张 Home Assistant 三维卡片。没有 Home Assistant、全景相机或激光扫描也能开始。
 
+[![走进我家的户型图，从实拍点云到三维家居，点击下载横屏演示](https://github.com/Pcject/home-twin-3d/releases/download/tour-video/home-twin-3d-cover.jpg)](https://github.com/Pcject/home-twin-3d/releases/download/tour-video/home-twin-3d-tour.mp4)
+
+**[下载横屏演示](https://github.com/Pcject/home-twin-3d/releases/download/tour-video/home-twin-3d-tour.mp4)** · 2 分 24 秒 · 1440p · MP4 · 168 MiB · [章节与素材署名](https://github.com/Pcject/home-twin-3d/releases/tag/tour-video)
+
+视频里可以从玄关走到书房，对照同一机位的实拍与模型，再看电脑关灯后手机如何同步。片中展示的是定制项目，部分信息已遮挡。下方可在本机运行的样板间使用虚构户型和模拟设备。
+
 ## 让 Agent 带你做第一间房
 
 **先给一张完整户型图，指出入户门和想先做的房间。** PDF、清晰截图、纸图正拍或手绘图都可以。遮住姓名、地址和门牌。没有整屋图时，画一间房的轮廓，标出门和窗即可。
