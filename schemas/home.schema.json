@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://home-twin-3d.local/schemas/home.schema.json",
+  "title": "Home Twin 3D Site Configuration",
+  "type": "object",
+  "required": ["title", "rooms", "areas"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1, "description": "面板标题，如“三维家居”" },
+    "locale": { "type": "string", "default": "zh-CN" },
+    "cardElement": { "type": "string", "pattern": "^[a-z][a-z0-9-]*-[a-z0-9-]+$", "default": "home-twin-3d" },
+    "allRoomLabel": { "type": "string", "default": "全屋" },
+    "rooms": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "房间展示顺序（第一项通常为“全屋”）"
+    },
+    "areas": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 7,
+        "description": "[x0, x1, y0, y1, camOffsetX?, camOffsetY?, extensionBox?]，Blender 坐标系（米）"
+      }
+    },
+    "priorityAreas": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "嵌套子区域列表（如玄关），点击命中时优先于外层大空间"
+    },
+    "aliases": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "default": {},
+      "description": "房间别名到标准房间名的映射"
+    },
+    "fixtures": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "array",
+        "minItems": 7,
+        "maxItems": 8,
+        "description": "[tag, label, room, x, y, z, power, options?]"
+      }
+    },
+    "people": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["name", "entity"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "entity": { "type": "string", "pattern": "^person\\.[a-z0-9_]+$" },
+          "tracker": { "type": "string", "pattern": "^[a-z_]+\\.[a-z0-9_]+$" },
+          "historyPath": { "type": "string" }
+        }
+      }
+    },
+    "garage": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean", "default": false },
+        "room": { "type": "string", "default": "车库" },
+        "carKey": { "type": "string", "default": "GarageCar" },
+        "chargerKey": { "type": "string", "default": "GarageCharger" },
+        "paintColor": { "type": "string", "default": "#254844" },
+        "bayOrigin": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "车位中心在 Three.js (x, z) 平面偏移（米）"
+        },
+        "facing": { "type": "number", "default": 0, "description": "车头朝向角度（度）" },
+        "customCarGlb": { "type": "string", "description": "可选：自定义车辆 GLB 相对路径" }
+      }
+    },
+    "interior": {
+      "type": "object",
+      "properties": {
+        "ceilingHeight": { "type": "number", "default": 2.65 },
+        "daylightZ": {
+          "type": "object",
+          "properties": {
+            "south": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "north": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "sunTimeline": { "type": "boolean", "default": true },
+        "energyRail": { "type": "boolean", "default": true },
+        "tour": { "type": "boolean", "default": true },
+        "garage": { "type": "boolean", "default": false },
+        "overview": { "type": "boolean", "default": true },
+        "encryption": { "type": "boolean", "default": true }
+      }
+    }
+  }
+}

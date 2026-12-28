@@ -1,0 +1,89 @@
+.sun-timeline{
+ color:var(--ink);background:var(--glass);border:1px solid var(--rim);border-radius:30px;
+ box-shadow:var(--lift);font-variant-numeric:tabular-nums;pointer-events:auto
+}
+@media (prefers-reduced-transparency:no-preference) and (prefers-contrast:no-preference){
+ .sun-timeline{-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+}
+/* Balance the desktop drawer button. On phones use the full width
+   except when a raised drawer leaves too little height for the meters. */
+main:not(.drawer-mobile) .view:not(.touring) .toolbar:has(.sun-timeline:not([hidden])){padding-left:60px}
+.drawer-mobile .toolbar:has(.sun-timeline:not([hidden])){display:flex;left:6px;right:6px;bottom:6px}
+.drawer-mobile .toolbar .tools,.view.touring .toolbar .tools{display:none}
+@container (min-height:320px){
+ .drawer-mobile .toolbar:has(.sun-timeline:not([hidden]))~.energy-layer{top:82px;bottom:58px}
+}
+@container (max-height:319px){
+ .drawer-mobile .view:not(.touring) .toolbar:has(.sun-timeline:not([hidden])){left:58px}
+ .drawer-mobile .view:has(#energy-detail:not([hidden])):not(.touring) .sun-timeline{visibility:hidden}
+}
+.sun-timeline{
+ display:flex;align-items:center;flex:1;min-width:0;max-width:760px;gap:12px;margin-inline:auto;
+ padding:3px 17px 3px 3px;white-space:nowrap;user-select:none;-webkit-user-select:none;
+ container:sunbar / inline-size
+}
+.sun-actions{display:flex;flex:none;align-items:center}
+.toolbar .sun-actions button{border-radius:50%;width:44px;flex:none;padding:0}
+.toolbar .sun-play{background:var(--yellow);color:var(--lamp)}
+.sun-reset svg{width:21px;height:21px}
+.sun-reset{color:var(--action)}
+.sun-timeline[data-mode=auto] .sun-reset{color:var(--dim)}
+.toolbar .sun-actions button:hover{color:var(--ink)}
+.sun-timeline[data-mode=auto] small:before{
+ content:"";display:inline-block;vertical-align:2px;border-radius:50%;width:6px;height:6px;margin-right:4px;background:#2baf7b
+}
+.sun-play svg{height:22px;width:22px;fill:currentColor}
+.sun-play:not(.playing) path+path,.sun-play.playing path:first-child{display:none}
+.sun-readout,.sun-angles{display:grid;flex:none;gap:2px;font-size:11px;color:var(--dim);line-height:1.15}
+.sun-readout{width:51px}
+.sun-clock{font-size:18px;letter-spacing:-.35px;color:var(--ink)}
+.sun-readout small{font-size:11px}
+.sun-angles{font-size:12px;width:64px}
+.sun-angles span:first-child{color:var(--ink);font-weight:550}
+.sun-track{flex:1;min-width:0;height:44px;position:relative}
+.sun-track>div{
+ position:absolute;inset:auto 3px 1px;display:flex;justify-content:space-between;
+ color:var(--dim);font-size:11px;line-height:1.15;pointer-events:none
+}
+#sunTime{
+ display:block;touch-action:none;appearance:none;-webkit-appearance:none;padding:0 0 12px;
+ --night-rail:#708bbd;--knob-fill:#ffbb57;
+ --rail:linear-gradient(90deg,var(--night-rail) calc(var(--rise) - 3%),#ef9950 var(--rise),#ffcf6e 50%,#ef9950 var(--set),var(--night-rail) calc(var(--set) + 3%));
+ --knob:0 0 0 .5px #8c581f4a,0 1px 5px #6a330d47;
+ background:transparent;border:0;border-radius:12px
+}
+.night #sunTime{--knob-fill:#719bef}
+#sunTime::-webkit-slider-runnable-track{background:var(--rail);height:5px;border-radius:5px}
+#sunTime::-webkit-slider-thumb{
+ appearance:none;-webkit-appearance:none;background:var(--knob-fill);border:2px solid white;
+ box-shadow:var(--knob);width:18px;height:18px;border-radius:50%;margin-top:-6.5px
+}
+#sunTime::-moz-range-track{background:var(--rail);height:5px;border-radius:5px}
+#sunTime::-moz-range-thumb{
+ background:var(--knob-fill);border:2px solid white;box-shadow:var(--knob);width:14px;height:14px;border-radius:50%
+}
+.daylight>strong{display:block;color:var(--lamp);font-size:13px;margin:10px 0 6px}
+@container (max-width:600px){.sun-timeline{gap:7px;padding:1px 11px 1px 1px}}
+@container sunbar (max-width:444px){.sun-angles{display:none}}
+@container sunbar (max-width:389px){.sun-track span:nth-child(even){display:none}}
+@container sunbar (max-width:282px){
+ .sun-track span:nth-child(3){display:none}
+ .sun-readout{width:45px}
+ .sun-clock{font-size:16px}
+}
+@container sunbar (max-width:230px){
+ .sun-track>div{display:none}
+ #sunTime{padding:0}
+}
+/* The same controls stay outside the tour's pan/zoom gesture surface. */
+.view.touring .toolbar:has(.sun-timeline:not([hidden])){
+ display:flex;left:10px;right:10px;justify-content:center;z-index:8;
+ bottom:calc(52px + max(15px,env(safe-area-inset-bottom)))
+}
+.view.touring:has(.tour[data-ready=true][data-model=true]:not(.leaving)) .sun-timeline{visibility:visible}
+
+.sun-band{display:block;position:relative;height:6px;border-radius:4px;margin:8px 1px 2px}
+.sun-band:after{
+ content:"";position:absolute;left:var(--at);top:-2px;bottom:-2px;width:2px;margin-left:-1px;
+ border-radius:2px;background:var(--ink);box-shadow:0 0 0 1px var(--card)
+}

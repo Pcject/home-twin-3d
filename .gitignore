@@ -1,0 +1,19 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+build/
+.cache/
+
+# Private household workspace (never commit real home assets or HA exports)
+workspace/
+my-home/
+private/
+*.secret
+dashboard.txt
+registry*.json
+snapshot*.json
+model-inputs.json
+deploy.json

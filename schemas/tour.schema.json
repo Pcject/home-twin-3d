@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://home-twin-3d.local/schemas/tour.schema.json",
+  "title": "Home Twin 3D Indoor Tour & Panorama Stations",
+  "type": "object",
+  "properties": {
+    "preferred": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "default": {},
+      "description": "各房间默认进入的首选机位 ID"
+    },
+    "stations": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["id", "area", "pos"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "area": { "type": "string", "minLength": 1 },
+          "label": { "type": "string" },
+          "pos": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "机位在 Blender 坐标系下的 [x, y, z]（米）"
+          },
+          "rotation": {
+              "type": "array", "minItems": 3, "maxItems": 3,
+              "items": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "number" } },
+              "description": "Blender 坐标系中的相机右、下、前三个单位向量"
+            },
+            "yaw": { "type": "number", "default": 0, "description": "水平角（度）" },
+          "pitch": { "type": "number", "default": -0.08, "description": "仰角（弧度）" },
+          "preview": { "type": "string", "description": "可选：2048x1024 实拍全景预览资源名" },
+          "file": { "type": "string", "description": "可选：高清实拍全景资源名" },
+          "source": { "type": "string", "description": "可选：本地原始全景图备注（不打包）" }
+        }
+      }
+    },
+    "ceilings": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["x0", "x1", "z0", "z1", "height"],
+        "properties": {
+          "room": { "type": "string" },
+          "x0": { "type": "number" },
+          "x1": { "type": "number" },
+          "z0": { "type": "number" },
+          "z1": { "type": "number" },
+          "height": { "type": "number" },
+          "drop": { "type": "number", "description": "可选：边吊下挂厚度" },
+          "cove": { "type": "boolean", "default": false }
+        }
+      }
+    }
+  }
+}

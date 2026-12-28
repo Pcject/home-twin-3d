@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://home-twin-3d.local/schemas/solar-site.schema.json",
+  "title": "Home Twin 3D Solar Site & Shading Configuration",
+  "type": "object",
+  "properties": {
+    "north": {
+      "type": "number",
+      "default": 0,
+      "description": "户型平面 -Z 轴相对真北的顺时针偏移角（度，负值表示偏西）"
+    },
+    "weatherEntity": {
+      "type": "string",
+      "pattern": "^weather\\.[a-z0-9_]+$",
+      "description": "可选：本地室外天气实体，用于按云量/雨雪衰减直射阳光"
+    },
+    "cloudEntity": {
+      "type": "string",
+      "pattern": "^weather\\.[a-z0-9_]+$",
+      "description": "可选：备用云量天气实体（如 Met.no）"
+    },
+    "windows": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "array",
+        "minItems": 7,
+        "maxItems": 7,
+        "description": "[窗名, 朝向 N|S|E|W, 沿窗起点, 沿窗终点, 法向固定坐标, 窗台高度, 窗顶高度]"
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "array",
+        "minItems": 5,
+        "maxItems": 5,
+        "items": { "type": "number" },
+        "description": "[x0, x1, z0, z1, 相对本户地面的楼顶高度(米)]"
+      }
+    },
+    "horizons": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["eye", "spans"],
+        "properties": {
+          "eye": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "spans": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": { "type": "number" },
+              "minItems": 6,
+              "maxItems": 6,
+              "description": "[起方位角, 止方位角, 左仰角, 中仰角, 右仰角, 估计距离(米)]"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "devices": [
+    {
+      "key": "LivingLight", "label": "客厅主灯", "kind": "light", "room": "客餐厅",
+      "tag": "Living", "nodes": ["Light_Living"], "entity": "light.demo_living",
+      "controls": {"enabled": true}
+    },
+    {
+      "key": "DiningLight", "label": "餐桌吊灯", "kind": "light", "room": "客餐厅",
+      "tag": "Dining", "nodes": ["Light_Dining"], "entity": "light.demo_dining",
+      "controls": {"enabled": true}
+    },
+    {
+      "key": "MainLight", "label": "主卧吸顶灯", "kind": "light", "room": "主卧",
+      "tag": "Main", "nodes": ["Light_Main"], "entity": "light.demo_main",
+      "controls": {"enabled": true}
+    },
+    {
+      "key": "GuestLight", "label": "次卧吸顶灯", "kind": "light", "room": "次卧",
+      "tag": "Guest", "nodes": ["Light_Guest"], "entity": "light.demo_guest",
+      "controls": {"enabled": true}
+    },
+    {
+      "key": "KitchenLight", "label": "厨房灯", "kind": "light", "room": "厨房",
+      "tag": "Kitchen", "nodes": ["Light_Kitchen"], "entity": "light.demo_kitchen",
+      "controls": {"enabled": true}
+    },
+    {
+      "key": "BathLight", "label": "浴室灯", "kind": "light", "room": "卫生间",
+      "tag": "Bath", "nodes": ["Light_Bath"], "entity": "light.demo_bath",
+      "controls": {"enabled": true}
+    },
+    {
+      "key": "LivingAC", "label": "客厅空调", "kind": "climate", "room": "客餐厅",
+      "tag": "Living", "nodes": ["HVAC_Living", "HVAC_Living_Outlet", "HVAC_Living_Return"],
+      "entity": "climate.demo_living", "controls": {"enabled": true}
+    },
+    {
+      "key": "LivingBlind", "label": "南窗百叶", "kind": "cover", "role": "blind", "room": "客餐厅",
+      "nodes": [
+        "Cover_Blind_Rail", "Cover_Blind_Cord_Left", "Cover_Blind_Cord_Right",
+        "Cover_Blind_Slat_01", "Cover_Blind_Slat_02", "Cover_Blind_Slat_03", "Cover_Blind_Slat_04",
+        "Cover_Blind_Slat_05", "Cover_Blind_Slat_06", "Cover_Blind_Slat_07", "Cover_Blind_Slat_08",
+        "Cover_Blind_Slat_09", "Cover_Blind_Slat_10", "Cover_Blind_Slat_11", "Cover_Blind_Slat_12",
+        "Cover_Blind_Slat_13", "Cover_Blind_Slat_14", "Cover_Blind_Slat_15", "Cover_Blind_Slat_16",
+        "Cover_Blind_Slat_17", "Cover_Blind_Slat_18", "Cover_Blind_Slat_19", "Cover_Blind_Slat_20",
+        "Cover_Blind_Slat_21", "Cover_Blind_Slat_22", "Cover_Blind_Slat_23", "Cover_Blind_Slat_24"
+      ],
+      "entity": "cover.demo_living", "controls": {"enabled": true}
+    },
+    {
+      "key": "LivingTV", "label": "客厅电视", "kind": "media_player", "role": "tv", "room": "客餐厅",
+      "nodes": ["Living_Screen"], "entity": "media_player.demo_living", "controls": {"enabled": true}
+    },
+    {
+      "key": "LivingAir", "label": "空气净化器", "kind": "fan", "room": "客餐厅",
+      "nodes": ["Living_Air", "Living_Vent"], "entity": "fan.demo_living", "controls": {"enabled": true},
+      "sensors": [{"label": "PM2.5", "entity": "sensor.demo_pm25"}]
+    },
+    {
+      "key": "LivingState", "label": "客厅温湿度", "kind": "status", "room": "客餐厅",
+      "standalone": true, "entity": "sensor.demo_temperature", "controls": {"enabled": false},
+      "sensors": [
+        {"label": "室温", "entity": "sensor.demo_temperature"},
+        {"label": "湿度", "entity": "sensor.demo_humidity"}
+      ]
+    },
+    {
+      "key": "KitchenFridge", "label": "冰箱", "kind": "appliance", "role": "fridge", "room": "厨房",
+      "nodes": ["Kitchen_Fridge"], "entity": "switch.demo_fridge", "controls": {"enabled": false},
+      "sensors": [{"label": "冷藏室", "entity": "sensor.demo_fridge"}, {"label": "冷冻室", "entity": "sensor.demo_freezer"}]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://home-twin-3d.local/schemas/devices.schema.json",
+  "title": "Home Twin 3D Device Registry",
+  "type": "object",
+  "required": ["devices"],
+  "properties": {
+    "categories": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["照明", "空调", "净化", "窗帘", "影音", "家电", "散热", "晾杆", "状态"]
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "label", "room", "kind", "entity"],
+        "properties": {
+          "key": { "type": "string", "minLength": 1 },
+          "tag": { "type": "string", "description": "灯具或空调部件短名，对应 GLB 中的 Light_<tag> / HVAC_<tag>" },
+          "label": { "type": "string", "minLength": 1 },
+          "room": { "type": "string", "minLength": 1 },
+          "kind": {
+            "type": "string",
+            "enum": ["light", "climate", "fan", "cover", "media_player", "appliance", "relay", "sofa", "status"]
+          },
+          "category": { "type": "string", "description": "可选：覆盖默认分类名" },
+          "icon": { "type": "string", "description": "可选：指定内置 SVG 图标键名" },
+          "entity": { "type": "string", "pattern": "^[a-z_]+\\.[a-z0-9_]+$" },
+          "standalone": { "type": "boolean", "default": false, "description": "无 3D 模型节点（如家庭网络、室外天气）" },
+          "nodes": {
+            "type": "array",
+            "items": { "type": "string" },
+            "default": [],
+            "description": "对应的 home.glb 节点名列表"
+          },
+          "expectedOff": { "type": "boolean", "default": false, "description": "日常会断电的设备，离线显示为已关机而非异常" },
+          "wallOffWhenUnavailable": { "type": "boolean", "default": false, "description": "墙壁断电的灯具，离线按关灯处理且禁控" },
+          "role": {
+            "type": "string",
+            "enum": ["generic", "tv", "monitor", "pc", "washer", "dryer", "fridge", "lock", "ups", "pdu", "printer", "ams", "scale", "airer", "blind", "curtain", "vehicle", "charger", "weather", "internet"],
+            "default": "generic"
+          },
+          "homeBay": { "type": "string", "description": "可选：车辆归属车位号（仅本地比对）" },
+          "onButton": { "type": "string", "pattern": "^button\\.[a-z0-9_]+$" },
+          "controls": {
+            "type": "object",
+            "properties": {
+              "enabled": { "type": "boolean", "default": false },
+              "confirmPowerOff": { "type": "string", "description": "关闭前二次确认提示文案" },
+              "confirmActions": {
+                "type": "object",
+                "additionalProperties": { "type": "string" }
+              },
+              "idleStates": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "家电允许软开关的空闲状态白名单"
+              },
+              "presets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "label", "entity", "domain", "service"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "label": { "type": "string" },
+                    "entity": { "type": "string" },
+                    "domain": { "type": "string" },
+                    "service": { "type": "string" },
+                    "data": { "type": "object" }
+                  }
+                }
+              }
+            }
+          },
+          "sensors": {
+            "type": "array",
+            "default": [],
+            "items": {
+              "type": "object",
+              "required": ["label", "entity"],
+              "properties": {
+                "label": { "type": "string" },
+                "entity": { "type": "string", "pattern": "^[a-z_]+\\.[a-z0-9_]+$" },
+                "action": { "type": "string" },
+                "internal": { "type": "boolean" },
+                "monthly": { "type": "string" },
+                "socket": { "type": "integer" },
+                "field": { "type": "string", "enum": ["power", "month"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

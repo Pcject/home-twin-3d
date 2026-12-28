@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="678" viewBox="0 0 720 678"
+     role="img" aria-labelledby="title desc">
+  <title id="title">客厅试拍的两个站位与拍摄方向</title>
+  <desc id="desc">净宽 4.2 米，进深 3.6 米。A01 站在左墙门内向左前方拍窗和右墙，A02 站在图右上角附近回拍门口。P01 为可选的全景机位。</desc>
+  <defs>
+    <marker id="head" markerUnits="userSpaceOnUse" markerWidth="21" markerHeight="20" refX="17" refY="10" orient="auto">
+      <path d="M2 2 18 10 2 18" fill="none" stroke="#09675d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    </marker>
+    <style>
+      text { font: 500 21px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #213e49; text-anchor: middle }
+      .label { fill: white; font: 700 20px Arial, sans-serif }
+      .dim { fill: #526771; font: 500 20px Arial, sans-serif }
+      .arrow { fill: none; stroke: #09675d; stroke-width: 5; marker-end: url(#head) }
+    </style>
+  </defs>
+  <rect width="720" height="678" rx="16" fill="#f7f8f5"/>
+  <text x="360" y="45" style="font-size:26px;font-weight:650">客厅 · 手机试拍</text>
+  <rect x="108" y="122" width="504" height="432" fill="white"/>
+  <!-- Interior scale 120 px/m. Origin (108,554). -->
+  <path d="M128 464 295 122H612V238Z M552 182 407 554H108V374Z" fill="#d7f1ea" fill-opacity=".76"/>
+  <path d="M102 410V116H216 M504 116H618V560H102V518" stroke="#213e49" stroke-width="12" fill="none"/>
+  <path d="M216 110H504V122H216Z M360 110V122" stroke="#4483ac" stroke-width="3" fill="#c7e8f7"/>
+  <text x="360" y="92">窗</text>
+  <path d="M102 410V518" stroke="#80949a" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+  <text x="54" y="471">门</text>
+  <g fill="none" stroke="#93a5aa" stroke-width="1.5">
+    <path d="M108 582V600 M108 591H304 M416 591H612 M612 582V600"/>
+    <path d="M638 122H656 M647 122V282 M647 394V554 M638 554H656"/>
+  </g>
+  <text class="dim" x="360" y="598">4.20 m</text>
+  <text class="dim" transform="translate(654 338) rotate(-90)">3.60 m</text>
+  <path class="arrow" d="M128 464 286 330"/>
+  <path class="arrow" d="M552 182 379 299"/>
+  <g fill="#09675d" stroke="white" stroke-width="4">
+    <circle cx="128" cy="464" r="31"/>
+    <circle cx="552" cy="182" r="31"/>
+  </g>
+  <text class="label" x="128" y="471">A01</text>
+  <text class="label" x="552" y="189">A02</text>
+  <text x="218" y="507">门口看窗</text>
+  <text x="426" y="182">回拍门口</text>
+  <circle cx="300" cy="422" r="29" fill="#fff8ed" stroke="#996018" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <text class="label" style="fill:#88551a" x="300" y="429">P01</text>
+  <text x="389" y="430" style="fill:#88551a">可选全景</text>
+  <circle cx="183" cy="641" r="9" fill="#09675d"/>
+  <text x="251" y="648">手机站位</text>
+  <path class="arrow" d="M370 641H411"/>
+  <text x="481" y="648">镜头朝向</text>
+</svg>

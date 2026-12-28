@@ -1,0 +1,13 @@
+{
+  "subDeviceLabels": {"living_ac": "客厅空调", "kitchen_fridge": "冰箱", "lighting": "全屋照明"},
+  "meters": {
+    "home": {
+      "本月用电量": "sensor.demo_electricity",
+      "本月预估电费": "sensor.demo_electricity_cost",
+      "本月峰电": "sensor.demo_peak",
+      "本月谷电": "sensor.demo_valley"
+    },
+    "water": {"上期用水量": "sensor.demo_water", "上期水费": "sensor.demo_water_cost"},
+    "gas": {"本月累计用气": "sensor.demo_gas", "本月预估气费": "sensor.demo_gas_cost"}
+  }
+}

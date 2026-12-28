@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://home-twin-3d.local/schemas/energy.schema.json",
+  "title": "Home Twin 3D Energy & Utility Meters Configuration",
+  "type": "object",
+  "properties": {
+    "archivePrefix": {
+      "type": "string",
+      "default": "sensor.home_twin_usage_",
+      "description": "可选：按月归档的 HA 传感器前缀（拼上 YYYY_MM）"
+    },
+    "currency": { "type": "string", "default": "元" },
+    "subDeviceLabels": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "default": {},
+      "description": "分项用电/用水键名到显示名称的映射"
+    },
+    "meters": {
+      "type": "object",
+      "properties": {
+        "home": { "type": "object", "additionalProperties": { "type": "string" } },
+        "charge": { "type": "object", "additionalProperties": { "type": "string" } },
+        "gas": { "type": "object", "additionalProperties": { "type": "string" } },
+        "water": { "type": "object", "additionalProperties": { "type": "string" } }
+      },
+      "default": {}
+    }
+  }
+}
